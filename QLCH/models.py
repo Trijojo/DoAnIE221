@@ -9,7 +9,7 @@ from django.db import models
 
 
 class Khachhang(models.Model):
-    makh = models.CharField(db_column='MAKH', primary_key=True, max_length=4, blank=True)  # Field name made lowercase.
+    makh = models.CharField(db_column='MAKH', primary_key=True, max_length=4)  # Field name made lowercase.
     hoten = models.CharField(db_column='HOTEN', max_length=40, blank=True, null=True)  # Field name made lowercase.
     dchi = models.CharField(db_column='DCHI', max_length=50, blank=True, null=True)  # Field name made lowercase.
     sodt = models.CharField(db_column='SODT', max_length=20, blank=True, null=True)  # Field name made lowercase.
@@ -23,7 +23,7 @@ class Khachhang(models.Model):
 
 
 class Nhanvien(models.Model):
-    manv = models.CharField(db_column='MANV', primary_key=True, max_length=4, blank=True)  # Field name made lowercase.
+    manv = models.CharField(db_column='MANV', primary_key=True, max_length=4)  # Field name made lowercase.
     hoten = models.CharField(db_column='HOTEN', max_length=40, blank=True, null=True)  # Field name made lowercase.
     sodt = models.CharField(db_column='SODT', max_length=20, blank=True, null=True)  # Field name made lowercase.
     ngvl = models.TextField(db_column='NGVL', blank=True, null=True)  # Field name made lowercase. This field type is a guess.
@@ -38,7 +38,7 @@ class Sanpham(models.Model):
     tensp = models.CharField(db_column='TENSP', max_length=40)  # Field name made lowercase.
     dvt = models.CharField(db_column='DVT', max_length=20)  # Field name made lowercase.
     nuocsx = models.CharField(db_column='NUOCSX', max_length=40)  # Field name made lowercase.
-    gia = models.IntegerField(db_column='GIA', blank=True)  # Field name made lowercase. This field type is a guess.
+    gia = models.IntegerField(db_column='GIA')  # Field name made lowercase. This field type is a guess.
 
     class Meta:
         managed = False
@@ -59,7 +59,7 @@ class Hoadon(models.Model):
 
 
 class Cthd(models.Model):
-    sohd = models.CharField(db_column='SOHD', max_length=4, blank=True)  # Field name made lowercase.
+    sohd = models.CharField(db_column='SOHD', primary_key=True, max_length=4)  # Field name made lowercase.
     masp = models.CharField(db_column='MASP', max_length=4, blank=True, null=True)  # Field name made lowercase.
     sl = models.IntegerField(db_column='SL', blank=True, null=True)  # Field name made lowercase.
 
